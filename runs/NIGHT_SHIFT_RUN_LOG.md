@@ -14,7 +14,7 @@ Durations are differences between two recorded timestamps.
 | SonarQube-verified issue resolutions | **4 of 4.** All four target issues disappeared in re-analysis with 0 new issues. However, only 3 changes were accepted by the human reviewer; the S905 change was rejected as inadequate. |
 | Fixes accepted by the human reviewer | **3 of 4** (S6679, S7773, S1534). The S905 fix was sent back with "request changes". |
 | Tests | Every run: **7/7** sample-repo tests passed inside the hardened container. Re-run on 2026-12-23: backend **66/67 passed, 0 failed, 1 skipped** (the opt-in Docker test), frontend **68/68** passed, TypeScript check passed. |
-| SonarQube | **Live runs:** local SonarQube Community Build only, with 3 baseline analyses and 5 re-analyses of agent-changed code. **Repository:** a later SonarQube Cloud analysis of `main` at commit `58fb68d`, run by GitHub Actions with secretless OIDC; its Quality Gate **passed** (operator-reported, see [SonarQube Cloud](#sonarqube-cloud-later-separate-analysis)). The two are separate analyses of different code. |
+| SonarQube | **Live runs:** local SonarQube Community Build only, with 3 baseline analyses and 5 re-analyses of agent-changed code. **Repository:** later SonarQube Cloud analyses of `main`, run by GitHub Actions with secretless OIDC, at commits `58fb68d` and `afcdbdc`; both Quality Gates **passed** (operator-confirmed, see [SonarQube Cloud](#sonarqube-cloud-later-separate-analysis)). The two are separate analyses of different code. |
 | Execution windows with evidence | Single run: 2026-12-22 05:47:29Z → 05:48:55Z (86 s). Batch: 2026-12-22 06:16:25Z → 06:22:01Z (337 s). Separate windows; see [Timeline](#timeline). |
 | Total unattended duration | **Cannot be established.** Each run needed a SonarQube scan run by an operator part-way through, and an interactive Claude Code session launched and supervised both windows. The longest interval between two operator-triggered scan commands was about 71 s (06:19:54Z – 06:21:05Z). Even this interval is **not** claimed as unattended execution: the supervising session was active throughout. |
 
@@ -47,6 +47,7 @@ Durations are differences between two recorded timestamps.
 | 8 | 2026-12-23 08:09:34Z | 13:39 | SonarQube analysis of the publishable repository (`nightops-publication-check`) | Operator |
 | 9 | 2026-12-23 15:30:05Z onwards | 21:00 onwards | Backend and frontend test suites re-run for this log | Manual testing |
 | 10 | after the push of `main` on 2026-12-23 (exact time not recorded here) | | SonarQube Cloud analysis of commit `58fb68d` through GitHub Actions; a workflow rerun succeeded | CI (push-triggered) |
+| 11 | after the push of commit `afcdbdc` on 2026-12-23 (exact time not recorded here) | | SonarQube Cloud analysis of commit `afcdbdc` through GitHub Actions; the workflow succeeded | CI (push-triggered) |
 
 These rows are separate activities. The time between them was spent on development and review, not agent execution, and the rows must not be read as one continuous run.
 
@@ -205,21 +206,22 @@ Dates are from the local SonarQube server's analysis history.
 
 ### SonarQube Cloud (later, separate analysis)
 
-This analysis came after the live runs and is separate from them. Here is how it differs from the local analyses:
+These analyses came after the live runs and are separate from them. Here is how they differ from the local analyses:
 
 | | Local SonarQube Community Build | SonarQube Cloud |
 |---|---|---|
 | Used for | Verifying the 4 live runs (2026-12-22), plus the local publication check (2026-12-23) | Analysing the published NightOps repository |
-| Code analysed | Run workspaces of the sample repository; local copy of the publishable files | Repository `kartik7115-edu/NightOps`, branch `main`, commit `58fb68ddc985e549f8ca1007bac53b5d4bf7ce1e` |
+| Code analysed | Run workspaces of the sample repository; local copy of the publishable files | Repository `kartik7115-edu/NightOps`, branch `main`, commits `58fb68ddc985e549f8ca1007bac53b5d4bf7ce1e` and `afcdbdc1abae0672d519d26d18c0660ab17fd445` (separate analyses) |
 | Triggered by | Operator command | GitHub Actions workflow `.github/workflows/sonarqube.yml` on push |
 | Authentication | Local DPAPI-stored tokens | Secretless OIDC (no stored token); succeeded |
-| Quality Gate | Publication check: `OK`, 0 conditions evaluated | **PASSED** (project `kartik7115-edu_NightOps`), after a successful workflow rerun |
+| Quality Gate | Publication check: `OK`, 0 conditions evaluated | `58fb68d`: **PASSED**, after a successful workflow rerun. `afcdbdc`: **PASSED**; the workflow succeeded and the gate was confirmed in the project Overview. Project `kartik7115-edu_NightOps`. |
 
 **How this was checked**
-- `git ls-remote` confirms that `58fb68ddc985e549f8ca1007bac53b5d4bf7ce1e` is the head of `main` on GitHub.
-- The rest of the SonarQube Cloud result (OIDC authentication, the rerun and the Quality Gate) was **reported by the operator** from GitHub Actions and SonarQube Cloud.
+- **Independently inspected:** `git ls-remote` and `git fetch` show that both commits are on `main` on GitHub. `58fb68ddc985e549f8ca1007bac53b5d4bf7ce1e` was its head when first analysed and remains in its history; `afcdbdc1abae0672d519d26d18c0660ab17fd445` is a later commit that adds this log.
+- **Operator-confirmed:** the rest of both Cloud results (OIDC authentication, the `58fb68d` workflow rerun, the `afcdbdc` workflow success and both Quality Gate passes) was confirmed by the operator in GitHub Actions and SonarQube Cloud.
 - The repository is private, and the machine that wrote this log has no access to its Actions results, so those facts could not be re-checked here.
 - This log records no Cloud timestamps, condition counts or measures, because none were available to it.
+- Later commits are not covered here. Each push to `main` starts a new analysis, and its result is recorded only once confirmed.
 
 ## Human decisions
 
