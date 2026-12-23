@@ -1,0 +1,57 @@
+# SonarQube Cloud analysis with SECRETLESS authentication (GitHub OIDC). No SONAR_TOKEN secret is stored.
+#
+# One-time account-side setup (done by a human in SonarQube Cloud, not by this workflow):
+#   1. Import/bind this GitHub repository to a SonarQube Cloud project (GitHub integration).
+#   2. Organization admin: Administration > Organization settings > Analysis >
+#      "Enable secretless analysis for GitHub Actions" (off by default).
+#   3. Project: Administration > Analysis method > turn OFF Automatic Analysis.
+# Organizations in the US or AU region: add `sonar-region: us` (or `au`) to the auth step and
+# `-Dsonar.region=us` (or `au`) to the scanner args.
+#
+# Scope and exclusions: sonar-project.properties. Static analysis only; nothing is built or executed here.
+
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}   # nothing by default; the job below grants only what it needs
+
+concurrency:
+  group: sonarqube-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonarqube:
+    name: SonarQube Cloud analysis
+    # Pull requests from forks cannot obtain an OIDC token, so they are skipped rather than failing.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read     # check out the code
+      id-token: write    # request the GitHub OIDC identity token for secretless authentication
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0             # full history for accurate new-code detection
+          persist-credentials: false
+
+      - name: Authenticate to SonarQube Cloud (OIDC, ephemeral project token)
+        id: auth
+        uses: SonarSource/sonarqube-auth-action@v1
+        with:
+          export-env: false          # do not expose the token to every later step
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ steps.auth.outputs.sonar-token }}   # ephemeral, project-scoped, masked in logs
+        with:
+          args: >
+            -Dsonar.organization=${{ steps.auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+            -Dsonar.qualitygate.wait=true

@@ -1,0 +1,8 @@
+{
+  "name": "nightops-fixture-sample-service",
+  "version": "1.0.0",
+  "description": "FIXTURE code for NightOps development. Deliberately contains code smells for SonarQube to find. Not a real product.",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

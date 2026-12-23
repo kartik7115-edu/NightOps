@@ -1,0 +1,791 @@
+{
+ "run": {
+  "id": "run_5074fa601dac4a458a55",
+  "repositoryId": "repo_live_sample",
+  "selectionId": "sel_ea7280f669f34cc392a9",
+  "issueKey": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+  "status": "needs_review",
+  "fixStatus": "sonar_verified",
+  "model": "gemini-3.5-flash-lite",
+  "origin": "live",
+  "createdAt": "2026-12-22T05:47:22.252Z",
+  "updatedAt": "2026-12-22T05:48:55.439Z",
+  "statusReason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review"
+ },
+ "repository": {
+  "id": "repo_live_sample",
+  "name": "sample-service",
+  "provider": "local",
+  "defaultBranch": "main",
+  "sonarProjectKey": "nightops-sample-service",
+  "language": "javascript",
+  "origin": "live",
+  "codeProvenance": "fixture-sample",
+  "sourcePath": "fixtures/repos/sample-service",
+  "createdAt": "2026-12-22T05:47:22.096Z"
+ },
+ "issue": {
+  "key": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+  "repositoryId": "repo_live_sample",
+  "rule": "javascript:S6679",
+  "severity": "MAJOR",
+  "type": "CODE_SMELL",
+  "message": "Use 'Number.isNaN()' to check for 'NaN' value",
+  "component": "nightops-sample-service:src/money.js",
+  "filePath": "src/money.js",
+  "line": 5,
+  "effortMinutes": 5,
+  "status": "OPEN",
+  "tags": [],
+  "origin": "live",
+  "fetchedAt": "2026-12-22T05:47:22.250Z"
+ },
+ "stages": [
+  {
+   "id": "stg_3c4656974e514d12bc24",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "investigate",
+   "order": 1,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:47:29.270Z",
+   "endedAt": "2026-12-22T05:47:29.415Z"
+  },
+  {
+   "id": "stg_fade3e3ecc3d4d678acf",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "plan",
+   "order": 2,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:47:29.451Z",
+   "endedAt": "2026-12-22T05:47:29.454Z"
+  },
+  {
+   "id": "stg_c00d02cf0ac843c58daa",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "develop",
+   "order": 3,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:47:29.488Z",
+   "endedAt": "2026-12-22T05:48:02.599Z"
+  },
+  {
+   "id": "stg_0389e55cdf374fd1830b",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "test",
+   "order": 4,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:48:02.632Z",
+   "endedAt": "2026-12-22T05:48:04.150Z"
+  },
+  {
+   "id": "stg_1ea2a5e215684790a191",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "verify",
+   "order": 5,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:48:04.184Z",
+   "endedAt": "2026-12-22T05:48:55.396Z"
+  },
+  {
+   "id": "stg_13e2e7113ef94d45a5bb",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "pull_request",
+   "order": 6,
+   "status": "succeeded",
+   "startedAt": "2026-12-22T05:48:55.434Z",
+   "endedAt": "2026-12-22T05:48:55.437Z"
+  },
+  {
+   "id": "stg_66f3130e87b14d2c9235",
+   "runId": "run_5074fa601dac4a458a55",
+   "kind": "review",
+   "order": 7,
+   "status": "queued"
+  }
+ ],
+ "attempts": [
+  {
+   "id": "att_90b3c49a05324ac2870a",
+   "runId": "run_5074fa601dac4a458a55",
+   "stageId": "stg_c00d02cf0ac843c58daa",
+   "attemptNo": 1,
+   "executor": "tirion",
+   "idempotent": false,
+   "status": "succeeded",
+   "containerNames": [
+    "nsd-no-5074fa601dac-a1-001"
+   ],
+   "startedAt": "2026-12-22T05:47:29.492Z",
+   "endedAt": "2026-12-22T05:48:02.587Z"
+  },
+  {
+   "id": "att_c0dfd04dee8b442a8754",
+   "runId": "run_5074fa601dac4a458a55",
+   "stageId": "stg_0389e55cdf374fd1830b",
+   "attemptNo": 1,
+   "executor": "hardened_docker",
+   "idempotent": false,
+   "status": "succeeded",
+   "containerNames": [
+    "nsd-no-5074fa601dac-t1-001"
+   ],
+   "startedAt": "2026-12-22T05:48:02.638Z",
+   "endedAt": "2026-12-22T05:48:04.147Z"
+  }
+ ],
+ "investigations": [
+  {
+   "id": "inv_33570276e63a4e2792e7",
+   "runId": "run_5074fa601dac4a458a55",
+   "issueKey": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+   "summary": "\"Number.isNaN()\" should be used to check for \"NaN\" value: Use 'Number.isNaN()' to check for 'NaN' value (src/money.js:5)",
+   "rootCause": "Documentation eslint - Rule no-self-compare MDN web docs - NaN MDN web docs - Number.isNaN() MDN web docs - isNaN() MDN ",
+   "affectedFiles": [
+    "src/money.js"
+   ],
+   "risk": "medium",
+   "method": "deterministic",
+   "evidenceId": "ev_e7b5161f33524e05a2c9",
+   "createdAt": "2026-12-22T05:47:29.414Z"
+  }
+ ],
+ "plans": [
+  {
+   "id": "pln_ed49b14cf46e44188b5d",
+   "runId": "run_5074fa601dac4a458a55",
+   "investigationId": "inv_33570276e63a4e2792e7",
+   "allowedFiles": [
+    "src/money.js"
+   ],
+   "testTool": "run_tests",
+   "createdAt": "2026-12-22T05:47:29.452Z",
+   "steps": [
+    {
+     "order": 1,
+     "description": "Edit only src/money.js to resolve 89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+     "stage": "develop"
+    },
+    {
+     "order": 2,
+     "description": "Run the project's tests in the hardened container (run_tests, no arguments)",
+     "stage": "test"
+    },
+    {
+     "order": 3,
+     "description": "Re-analyse the tested working copy with SonarQube and compare issues",
+     "stage": "verify"
+    },
+    {
+     "order": 4,
+     "description": "Prepare a dry-run pull request proposal for human review",
+     "stage": "pull_request"
+    }
+   ]
+  }
+ ],
+ "testResults": [
+  {
+   "id": "tst_28a66f584011464c9648",
+   "runId": "run_5074fa601dac4a458a55",
+   "attemptId": "att_c0dfd04dee8b442a8754",
+   "evidenceId": "ev_5049db158ffb4f4396ff",
+   "total": 7,
+   "passed": 7,
+   "failed": 0,
+   "passedAll": true,
+   "createdAt": "2026-12-22T05:48:04.148Z"
+  }
+ ],
+ "verifications": [
+  {
+   "id": "ver_48cbde9960e243059f51",
+   "runId": "run_5074fa601dac4a458a55",
+   "issueKey": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+   "method": "sonarqube",
+   "issueResolved": true,
+   "newIssues": 0,
+   "analysisId": "6c738c14-d566-4981-85c9-9097fef4ccdd",
+   "evidenceId": "ev_44f2112c16f74f4dbcb3",
+   "createdAt": "2026-12-22T05:48:55.392Z"
+  }
+ ],
+ "pullRequests": [
+  {
+   "id": "pr_966cc3626bf14b229ea4",
+   "runId": "run_5074fa601dac4a458a55",
+   "status": "proposed",
+   "title": "fix: Use 'Number.isNaN()' to check for 'NaN' value (javascript:S6679)",
+   "body": "Automated NightOps proposal for SonarQube issue 89afc46f-e2d9-4b2c-be20-31231d4ee3ab (javascript:S6679).\n\n- Tests (hardened container): 7/7 passed\n- SonarQube analysis 6c738c14-d566-4981-85c9-9097fef4",
+   "branch": "nightops/89afc46f-no-5074fa601dac",
+   "baseBranch": "main",
+   "createdAt": "2026-12-22T05:48:55.435Z",
+   "updatedAt": "2026-12-22T05:48:55.435Z"
+  }
+ ],
+ "decisions": [],
+ "transitions": [
+  {
+   "id": "tr_9eec5b8126f64a51b910",
+   "machine": "run",
+   "subjectId": "run_5074fa601dac4a458a55",
+   "runId": "run_5074fa601dac4a458a55",
+   "from": "queued",
+   "to": "running",
+   "evidenceIds": [
+    "ev_331116df0ccd479cbc74"
+   ],
+   "actor": "nightops-host",
+   "at": "2026-12-22T05:47:29.268Z"
+  },
+  {
+   "id": "tr_a246eb1d726a4ef48b3e",
+   "machine": "stage",
+   "subjectId": "stg_3c4656974e514d12bc24",
+   "runId": "run_5074fa601dac4a458a55",
+   "from": "queued",
+   "to": "running",
+   "evidenceIds": [
+    "ev_607cd60be876458894c3"
+   ],
+   "actor": "nightops-host",
+   "at": "2026-12-22T05:47:29.270Z"
+  },
+  {
+   "id": "tr_603dd217ef8e4b3998aa",
+   "machine": "stage",
+   "subjectId": "stg_3c4656974e514d12bc24",
+   "runId": "run_5074fa601dac4a458a55",
+   "from": "running",
+   "to": "succeeded",
+   "evidenceIds": [
+    "ev_e7b5161f33524e05a2c9"
+   ],
+   "actor": "nightops-host",
+   "at": "2026-12-22T05:47:29.415Z"
+  }
+ ],
+ "evidence": [
+  {
+   "subjectType": "run",
+   "subjectId": "run_5074fa601dac4a458a55",
+   "kind": "system_observation",
+   "source": "nightops.runs",
+   "summary": "run created (queued)",
+   "payload": {
+    "event": "run_created",
+    "issueKey": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+    "selectionId": "sel_ea7280f669f34cc392a9",
+    "model": "gemini-3.5-flash-lite"
+   },
+   "recordedBy": "night-desk (operator)",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_00ad0882ad41411895cc",
+   "sha256": "caba2f0c43a5edd6caf7fcfd12c03d5554ad204f4ff396f164c0d3df12791bef",
+   "createdAt": "2026-12-22T05:47:22.253Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "run",
+   "subjectId": "run_5074fa601dac4a458a55",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "workflow started",
+   "payload": {
+    "hostPid": 42284,
+    "slug": "no-5074fa601dac"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_331116df0ccd479cbc74",
+   "sha256": "f67a14090a0c267a430090d5db0e04461cd4786c652d42418045194767621f14",
+   "createdAt": "2026-12-22T05:47:29.265Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_3c4656974e514d12bc24",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "investigate stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_607cd60be876458894c3",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:47:29.269Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_3c4656974e514d12bc24",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "investigated 89afc46f-e2d9-4b2c-be20-31231d4ee3ab (javascript:S6679) from SonarQube data and source",
+   "payload": {
+    "issue": {
+     "key": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+     "rule": "javascript:S6679",
+     "message": "Use 'Number.isNaN()' to check for 'NaN' value",
+     "filePath": "src/money.js",
+     "line": 5,
+     "origin": "live"
+    },
+    "rule": {
+     "name": "\"Number.isNaN()\" should be used to check for \"NaN\" value",
+     "description": "Documentation eslint - Rule no-self-compare MDN web docs - NaN MDN web docs - Number.isNaN() MDN web docs - isNaN() MDN web docs - Type conversion Related rules S1764 - Identical expressions should not be used on both sides of a binary operator S2688 - \"NaN\" should not be used in comparisons Comparing the value to itself may be either a refactoring error or an outdated way of checking if the value is of a numeric data type but not a valid number. This special numeric value is represented by NaN global property, where NaN stands for \"Not-a-Number\". NaN is returned as a result when an arithmetic operation or mathematical function is performed, and the result is undefined or unrepresentable as a valid number. Detecting whether a value is NaN in JavaScript was previously problematic because of the way NaN behaves in comparison operations. NaN is not equal to any value, including itself, so comparing the value to NaN will always return false. In other words, if a value is not equal to itself, it can only be NaN . This method of detecting NaN can be confusing and should be avoided. ES6 introduced a special function Number.isNaN() which only returns true if the argument is NaN value. For clarity and consistency this function should be used to detect NaN instead of all other methods. if (value !== value){ // Noncompliant: use Number.isNaN() processNaN(value); } To fix your code replace self-comparison with Number.isNaN() function. if (Number.isNaN(value)){ processNaN(value); } Do not"
+    },
+    "snippet": "<trimmed>",
+    "baseTreeHash": "d3dd906297c7aca9db5914ca06b85ab58024ff26932c8726c9330d40e02ef8e8",
+    "workspace": "<trimmed>"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_e7b5161f33524e05a2c9",
+   "sha256": "b3a80378e3f2729abf200209ab8033e89e72b89d65836fc86fcfd2d7484fa3ad",
+   "createdAt": "2026-12-22T05:47:29.413Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_fade3e3ecc3d4d678acf",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "plan stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_4997728f6828459cbef9",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:47:29.450Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_fade3e3ecc3d4d678acf",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "execution plan created",
+   "payload": {
+    "planId": "pln_ed49b14cf46e44188b5d",
+    "allowedFiles": [
+     "src/money.js"
+    ]
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_e9bdc1e839b345a0b748",
+   "sha256": "39da14c2fdf4a32a5dafd659c8193df48a64cecb4f17caf19e73b0dc4c100231",
+   "createdAt": "2026-12-22T05:47:29.453Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_c00d02cf0ac843c58daa",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "develop stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_bb4b2396a810471d8750",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:47:29.487Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_90b3c49a05324ac2870a",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "Tirion developer run launched",
+   "payload": {
+    "sessionId": "no-5074fa601dac-a1",
+    "evDir": "<trimmed>",
+    "hostPid": 42284,
+    "model": "gemini-3.5-flash-lite"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_152c240bfdb1468cae64",
+   "sha256": "0a932f7e3cca1fad1cc4ee8971d187823dbaa83dbcf538509346e847f9ccd8ed",
+   "createdAt": "2026-12-22T05:47:29.491Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_90b3c49a05324ac2870a",
+   "kind": "ai_claim",
+   "source": "tirion/google/gemini-3.5-flash-lite",
+   "summary": "developer run success (exit 0); model statement attached, unverified",
+   "payload": {
+    "finalText": "",
+    "toolCalls": "<trimmed>",
+    "providerRequests": 4,
+    "model": "gemini-3.5-flash-lite",
+    "exitCode": 0,
+    "classification": "success"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_0681163b8cf1417d8edd",
+   "sha256": "b223b656bbe0a6ee398cdf4917146bc1925a8614d979921b8047e38402c03d89",
+   "createdAt": "2026-12-22T05:48:02.584Z",
+   "trust": "claim (unverified model output)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_90b3c49a05324ac2870a",
+   "kind": "container_execution",
+   "source": "hardened-docker (via tirion launcher)",
+   "summary": "nsd-no-5074fa601dac-a1-001: exit 0",
+   "payload": {
+    "container": "nsd-no-5074fa601dac-a1-001",
+    "exitCode": 0,
+    "done": {
+     "status": 0,
+     "signal": null,
+     "ms": 482
+    },
+    "security": {
+     "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+     "user": "1000:1000",
+     "networkMode": "none",
+     "privileged": false,
+     "readonlyRootfs": true,
+     "capDrop": [
+      "ALL"
+     ],
+     "securityOpt": [
+      "no-new-privileges:true"
+     ],
+     "pidsLimit": 64,
+     "memory": 268435456
+    },
+    "hardened": true,
+    "auditFile": "<trimmed>",
+    "auditSha256": "c9e130f82fa2773cd5ea49310d7554813ddecfd4616be35631ed4df7fa6a67f5"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_5eca6a1e9c8942a1ba06",
+   "sha256": "a97b0a342da398764d2b371f7855bcf6a159ad5d13b5a33804cfc2308d26096a",
+   "createdAt": "2026-12-22T05:48:02.585Z",
+   "trust": "observed (hardened container)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_90b3c49a05324ac2870a",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "Tirion process exited 0 (success)",
+   "payload": {
+    "processExit": 0,
+    "classification": "success",
+    "providerRequests": 4,
+    "model": "gemini-3.5-flash-lite",
+    "resultFile": "<trimmed>"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_c71df385160648c1b559",
+   "sha256": "97cfa36207f6d107e3cc188eca073d68e2679e521dd12de6b33e7906c014fa48",
+   "createdAt": "2026-12-22T05:48:02.586Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_90b3c49a05324ac2870a",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "observed working-copy change: 1 file(s)",
+   "payload": {
+    "event": "observed_diff",
+    "changedFiles": [
+     "src/money.js"
+    ],
+    "added": [],
+    "removed": [],
+    "changed": [
+     "src/money.js"
+    ],
+    "violations": [],
+    "patch": "--- a/src/money.js\n+++ b/src/money.js\n@@ -5,1 +5,1 @@\n-  if (percent !== percent) throw new RangeError(\"percent must be a number\");\n+  if (Number.isNaN(percent)) throw new RangeError(\"percent must be a number\");"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_494805e7dd8f4474a70b",
+   "sha256": "fcee47fb29f2d038e545ce95acf6deee95c0a9bde2c2c61d5c0c1e5c09a1a4a6",
+   "createdAt": "2026-12-22T05:48:02.597Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_0389e55cdf374fd1830b",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "test stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_addc67d3346d4ad3af71",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:48:02.630Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_c0dfd04dee8b442a8754",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "hardened test container requested",
+   "payload": {
+    "launcherRun": "no-5074fa601dac-t1",
+    "treeHash": "b1a67649ab787d3c8885fff401d89e6107e29e810e8acc1dd9e6131be73389c2"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_fdf22fcfc33e40d2be79",
+   "sha256": "622aabf766342350ecc76765e7eb01977260cc60d4743c8529746f65c2176601",
+   "createdAt": "2026-12-22T05:48:02.637Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_c0dfd04dee8b442a8754",
+   "kind": "container_execution",
+   "source": "hardened-docker",
+   "summary": "nsd-no-5074fa601dac-t1-001: exit 0",
+   "payload": {
+    "container": "nsd-no-5074fa601dac-t1-001",
+    "exitCode": 0,
+    "timedOut": false,
+    "done": {
+     "status": 0,
+     "signal": null,
+     "ms": 503
+    },
+    "hardened": true,
+    "security": {
+     "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+     "user": "1000:1000",
+     "networkMode": "none",
+     "privileged": false,
+     "readonlyRootfs": true,
+     "capDrop": [
+      "ALL"
+     ],
+     "securityOpt": [
+      "no-new-privileges:true"
+     ],
+     "pidsLimit": 64,
+     "memory": 268435456
+    },
+    "counts": {
+     "total": 7,
+     "passed": 7,
+     "failed": 0
+    },
+    "auditFile": "<trimmed>",
+    "auditSha256": "efca019bb2afe7308cacb75fd3df27eec0f7352f052825ed893cb66b66789725",
+    "treeHash": "b1a67649ab787d3c8885fff401d89e6107e29e810e8acc1dd9e6131be73389c2"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_2b3a68e0de7b4687a395",
+   "sha256": "65869e8a54f2064110ebee16b21c48285f86ed7a58a40018d459063baa7ac70c",
+   "createdAt": "2026-12-22T05:48:04.145Z",
+   "trust": "observed (hardened container)"
+  },
+  {
+   "subjectType": "attempt",
+   "subjectId": "att_c0dfd04dee8b442a8754",
+   "kind": "test_result",
+   "source": "hardened-docker",
+   "summary": "7/7 passed",
+   "payload": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "passedAll": true,
+    "containerEvidenceId": "ev_2b3a68e0de7b4687a395",
+    "container": "nsd-no-5074fa601dac-t1-001"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_5049db158ffb4f4396ff",
+   "sha256": "126a53381b46af1a0cfba07f076e7575316807980f688d7a33110f1875c72777",
+   "createdAt": "2026-12-22T05:48:04.148Z",
+   "trust": "observed (tests in container)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_1ea2a5e215684790a191",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "verify stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_4c1185558ab84c918f0d",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:48:04.183Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_1ea2a5e215684790a191",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "SonarQube re-analysis of the tested working copy requested",
+   "payload": {
+    "event": "reanalysis_requested",
+    "projectDir": "<trimmed>",
+    "projectKey": "nightops-sample-service-no-5074fa601dac",
+    "projectVersion": "b1a67649ab787d3c8885fff401d89e6107e29e810e8acc1dd9e6131be73389c2",
+    "operatorCommand": "<trimmed>"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_9041d0cd18bf4549a407",
+   "sha256": "70422d9149844cc10ae3c096a4e9afe704c3fb0bb805d37f77e1b04b15330b51",
+   "createdAt": "2026-12-22T05:48:04.187Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_1ea2a5e215684790a191",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "SonarQube analysis 6c738c14-d566-4981-85c9-9097fef4ccdd found for the tested tree",
+   "payload": {
+    "event": "reanalysis_found",
+    "analysisId": "6c738c14-d566-4981-85c9-9097fef4ccdd",
+    "date": "2026-12-22T05:48:19+0000",
+    "projectVersion": "b1a67649ab787d3c8885fff401d89e6107e29e810e8acc1dd9e6131be73389c2"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_41527bb696c14461922c",
+   "sha256": "460da141443d6119fceb0aeb25e0fa10f93de78c53c3223f41bb2f53c6e09a02",
+   "createdAt": "2026-12-22T05:48:54.883Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "fix",
+   "subjectId": "run_5074fa601dac4a458a55",
+   "kind": "sonar_verification",
+   "source": "sonarqube/SonarQubeHttpAdapter",
+   "summary": "issue 89afc46f-e2d9-4b2c-be20-31231d4ee3ab resolved; 0 new issue(s)",
+   "payload": {
+    "issueKey": "89afc46f-e2d9-4b2c-be20-31231d4ee3ab",
+    "issueResolved": true,
+    "newIssues": 0,
+    "analysisId": "6c738c14-d566-4981-85c9-9097fef4ccdd",
+    "raw": "<trimmed>"
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_44f2112c16f74f4dbcb3",
+   "sha256": "d34ca133f8a061810abd8ba7b29f5fb0b93d32b1a1de650943979c4d1b6a2646",
+   "createdAt": "2026-12-22T05:48:55.392Z",
+   "trust": "observed (SonarQube analysis)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_13e2e7113ef94d45a5bb",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "pull_request stage started",
+   "payload": {
+    "hostPid": 42284
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_07c7516002f144d8851f",
+   "sha256": "db147ce5c4820b1294155c3cbc052a5781ebd8f3f6a4bceee91cc1a2ef21ed58",
+   "createdAt": "2026-12-22T05:48:55.433Z",
+   "trust": "observed (orchestrator)"
+  },
+  {
+   "subjectType": "stage",
+   "subjectId": "stg_13e2e7113ef94d45a5bb",
+   "kind": "system_observation",
+   "source": "nightops.workflow",
+   "summary": "dry-run PR proposal pr_966cc3626bf14b229ea4 prepared (nothing sent to GitHub)",
+   "payload": {
+    "pullRequestId": "pr_966cc3626bf14b229ea4",
+    "dryRun": true,
+    "verified": true
+   },
+   "recordedBy": "nightops-host",
+   "origin": "live",
+   "runId": "run_5074fa601dac4a458a55",
+   "id": "ev_71d9d0aa0d044d82acca",
+   "sha256": "8f3d29314b2b438e759277c59636c0d0cdc66f44e8cceba88268083e273b400e",
+   "createdAt": "2026-12-22T05:48:55.436Z",
+   "trust": "observed (orchestrator)"
+  }
+ ],
+ "verificationLadder": {
+  "aiGenerated": {
+   "value": true,
+   "evidenceIds": [
+    "ev_494805e7dd8f4474a70b"
+   ]
+  },
+  "containerExecuted": {
+   "value": true,
+   "evidenceIds": [
+    "ev_5eca6a1e9c8942a1ba06",
+    "ev_2b3a68e0de7b4687a395"
+   ]
+  },
+  "testsPassed": {
+   "value": true,
+   "evidenceIds": [
+    "ev_5049db158ffb4f4396ff"
+   ]
+  },
+  "sonarConfirmed": {
+   "value": true,
+   "evidenceIds": [
+    "ev_44f2112c16f74f4dbcb3"
+   ]
+  },
+  "humanApproved": {
+   "value": false,
+   "evidenceIds": []
+  }
+ }
+}

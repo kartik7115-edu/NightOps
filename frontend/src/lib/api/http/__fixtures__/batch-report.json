@@ -1,0 +1,587 @@
+{
+ "id": "rpt_20aa55cfe7fb42bc9ddb",
+ "generatedAt": "2026-12-22T06:22:01.950Z",
+ "batchId": "bat_b995049ea5d548cf9ffb",
+ "origin": "live",
+ "periodStart": "2026-12-22T06:16:25.005Z",
+ "periodEnd": "2026-12-22T06:22:01.859Z",
+ "summary": {
+  "batchStatus": "completed",
+  "selected": 3,
+  "processed": 3,
+  "completed": 0,
+  "needsReview": 3,
+  "failed": 0,
+  "blocked": 0,
+  "other": [],
+  "sonarConfirmed": 3,
+  "prProposals": 3,
+  "retries": 0,
+  "firstEvidenceAt": "2026-12-22T06:16:16.718Z",
+  "lastEvidenceAt": "2026-12-22T06:22:00.807Z",
+  "batchEvents": [
+   {
+    "at": "2026-12-22T06:16:16.720Z",
+    "event": "batch_created",
+    "actor": "night-desk (operator)",
+    "runIds": [
+     "run_60f2c66b9a3b4dec9220",
+     "run_7d57ac40ab2e4815885d",
+     "run_e092139f46e54b2fb30e"
+    ]
+   },
+   {
+    "at": "2026-12-22T06:16:25.006Z",
+    "event": "batch_started",
+    "pid": 4628
+   },
+   {
+    "at": "2026-12-22T06:16:25.012Z",
+    "event": "run_started",
+    "runId": "run_60f2c66b9a3b4dec9220",
+    "issueKey": "47b5473e-975a-421d-838d-0d2a5d669c5c"
+   },
+   {
+    "at": "2026-12-22T06:17:13.458Z",
+    "event": "operator_action_required",
+    "runId": "run_60f2c66b9a3b4dec9220",
+    "kind": "sonar_scan",
+    "command": "<trimmed>",
+    "projectVersion": "f7d3d5f82d21f1fd6339fc036ead263fc0ef5127d4f782b3b62617d7df64f8ad"
+   },
+   {
+    "at": "2026-12-22T06:18:15.031Z",
+    "event": "run_settled",
+    "runId": "run_60f2c66b9a3b4dec9220",
+    "status": "needs_review",
+    "fixStatus": "sonar_verified",
+    "hostExit": 0
+   },
+   {
+    "at": "2026-12-22T06:18:15.033Z",
+    "event": "run_started",
+    "runId": "run_7d57ac40ab2e4815885d",
+    "issueKey": "12b7ad68-f050-4d78-ae6d-847fcc1915c7"
+   },
+   {
+    "at": "2026-12-22T06:19:11.585Z",
+    "event": "operator_action_required",
+    "runId": "run_7d57ac40ab2e4815885d",
+    "kind": "sonar_scan",
+    "command": "<trimmed>",
+    "projectVersion": "485e51938ff1df5e22788a210044fa33d18d6001889a4b1a06af6ae2a177a002"
+   },
+   {
+    "at": "2026-12-22T06:20:03.224Z",
+    "event": "run_settled",
+    "runId": "run_7d57ac40ab2e4815885d",
+    "status": "needs_review",
+    "fixStatus": "sonar_verified",
+    "hostExit": 0
+   },
+   {
+    "at": "2026-12-22T06:20:03.283Z",
+    "event": "run_started",
+    "runId": "run_e092139f46e54b2fb30e",
+    "issueKey": "45af51ac-f9b4-4916-af55-904a5941a546"
+   },
+   {
+    "at": "2026-12-22T06:20:59.950Z",
+    "event": "operator_action_required",
+    "runId": "run_e092139f46e54b2fb30e",
+    "kind": "sonar_scan",
+    "command": "<trimmed>",
+    "projectVersion": "fe51830cf4c993426a291b56897720338039d8ff61f7f59f997fca685f1c4fce"
+   },
+   {
+    "at": "2026-12-22T06:22:01.845Z",
+    "event": "run_settled",
+    "runId": "run_e092139f46e54b2fb30e",
+    "status": "needs_review",
+    "fixStatus": "sonar_verified",
+    "hostExit": 0
+   },
+   {
+    "at": "2026-12-22T06:22:01.859Z",
+    "event": "batch_completed"
+   }
+  ]
+ },
+ "items": [
+  {
+   "runId": "run_60f2c66b9a3b4dec9220",
+   "issueKey": "47b5473e-975a-421d-838d-0d2a5d669c5c",
+   "rule": "javascript:S905",
+   "location": "src/cart.js:4",
+   "severity": "MAJOR",
+   "message": "Expected an assignment or function call and instead saw an expression.",
+   "issueOrigin": "live",
+   "status": "needs_review",
+   "fixStatus": "sonar_verified",
+   "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review",
+   "createdAt": "2026-12-22T06:16:16.716Z",
+   "updatedAt": "2026-12-22T06:18:14.060Z",
+   "investigation": {
+    "summary": "Non-empty statements should change control flow or have at least one side-effect: Expected an assignment or function call and instead saw an expression. (src/cart.js:4)",
+    "method": "deterministic",
+    "evidenceId": "ev_33d0db1a5a1246879464"
+   },
+   "fix": {
+    "changedFiles": [
+     "src/cart.js"
+    ],
+    "violations": [],
+    "patch": "--- a/src/cart.js\n+++ b/src/cart.js\n@@ -4,1 +4,1 @@\n-  total;\n+  // total;",
+    "evidenceId": "ev_9bba2d3e29694b6ba987",
+    "at": "2026-12-22T06:17:11.481Z"
+   },
+   "aiClaims": [
+    {
+     "trust": "claim (unverified model output)",
+     "summary": "developer run success (exit 0); model statement attached, unverified",
+     "text": "",
+     "evidenceId": "ev_3194aa89eec740dd9b24",
+     "at": "2026-12-22T06:17:11.459Z"
+    }
+   ],
+   "containers": [
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-60f2c66b9a3b-a1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": null,
+     "evidenceId": "ev_ed8fdca88e554fda9b53",
+     "at": "2026-12-22T06:17:11.461Z"
+    },
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-60f2c66b9a3b-t1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "evidenceId": "ev_ba2df64e01c6415bb71b",
+     "at": "2026-12-22T06:17:13.103Z"
+    }
+   ],
+   "tests": [
+    {
+     "trust": "observed (tests in container)",
+     "total": 7,
+     "passed": 7,
+     "failed": 0,
+     "passedAll": true,
+     "evidenceId": "ev_a90cf1ae752e42d1a8b6",
+     "at": "2026-12-22T06:17:13.106Z"
+    }
+   ],
+   "sonar": {
+    "status": "confirmed",
+    "analysisId": "899ee4cb-b09a-43a9-b478-d44c31bdf394",
+    "newIssues": 0,
+    "evidenceId": "ev_8dfe87209a504869b36d",
+    "at": "2026-12-22T06:18:14.019Z"
+   },
+   "pullRequest": {
+    "id": "pr_ef129da0c9b14f2a9828",
+    "status": "proposed",
+    "title": "fix: Expected an assignment or function call and instead saw an e (javascript:S905)",
+    "branch": "nightops/47b5473e-no-60f2c66b9a3b",
+    "dryRun": true,
+    "createdAt": "2026-12-22T06:18:14.057Z"
+   },
+   "attempts": [
+    {
+     "id": "att_db7cf36c5b064220b242",
+     "executor": "tirion",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:16:30.275Z",
+     "endedAt": "2026-12-22T06:17:11.464Z"
+    },
+    {
+     "id": "att_5a6acf8773164390b214",
+     "executor": "hardened_docker",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:17:11.546Z",
+     "endedAt": "2026-12-22T06:17:13.105Z"
+    }
+   ],
+   "recovery": [],
+   "decisions": [],
+   "ladder": {
+    "aiGenerated": {
+     "value": true,
+     "evidenceIds": [
+      "ev_9bba2d3e29694b6ba987"
+     ]
+    },
+    "containerExecuted": {
+     "value": true,
+     "evidenceIds": [
+      "ev_ed8fdca88e554fda9b53",
+      "ev_ba2df64e01c6415bb71b"
+     ]
+    },
+    "testsPassed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_a90cf1ae752e42d1a8b6"
+     ]
+    },
+    "sonarConfirmed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_8dfe87209a504869b36d"
+     ]
+    },
+    "humanApproved": {
+     "value": false,
+     "evidenceIds": []
+    }
+   },
+   "risks": [
+    "code is the labelled synthetic sample, not a customer repository",
+    "model statements are claims only; rely on container and SonarQube evidence"
+   ],
+   "requiredActions": [
+    {
+     "kind": "review",
+     "required": true,
+     "options": [
+      "approve",
+      "reject",
+      "request_changes"
+     ],
+     "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review"
+    }
+   ]
+  },
+  {
+   "runId": "run_7d57ac40ab2e4815885d",
+   "issueKey": "12b7ad68-f050-4d78-ae6d-847fcc1915c7",
+   "rule": "javascript:S7773",
+   "location": "src/money.js:22",
+   "severity": "MAJOR",
+   "message": "Prefer `Number.parseInt` over `parseInt`.",
+   "issueOrigin": "live",
+   "status": "needs_review",
+   "fixStatus": "sonar_verified",
+   "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review",
+   "createdAt": "2026-12-22T06:16:16.718Z",
+   "updatedAt": "2026-12-22T06:20:02.040Z",
+   "investigation": {
+    "summary": "Number static methods and properties should be preferred over global equivalents: Prefer `Number.parseInt` over `parseInt`. (src/money.js:22)",
+    "method": "deterministic",
+    "evidenceId": "ev_881c2bf0f0cb4c1fa6e3"
+   },
+   "fix": {
+    "changedFiles": [
+     "src/money.js"
+    ],
+    "violations": [],
+    "patch": "--- a/src/money.js\n+++ b/src/money.js\n@@ -22,1 +22,1 @@\n-  return parseInt(text, 10);\n+  return Number.parseInt(text, 10);",
+    "evidenceId": "ev_c3aec0674105452baedf",
+    "at": "2026-12-22T06:19:09.133Z"
+   },
+   "aiClaims": [
+    {
+     "trust": "claim (unverified model output)",
+     "summary": "developer run success (exit 0); model statement attached, unverified",
+     "text": "",
+     "evidenceId": "ev_283b3bbeec9f46f7a67d",
+     "at": "2026-12-22T06:19:09.115Z"
+    }
+   ],
+   "containers": [
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-7d57ac40ab2e-a1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": null,
+     "evidenceId": "ev_276e922cd07743f19de4",
+     "at": "2026-12-22T06:19:09.117Z"
+    },
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-7d57ac40ab2e-t1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "evidenceId": "ev_c3c5cfa65c0f4cbfa7c2",
+     "at": "2026-12-22T06:19:10.809Z"
+    }
+   ],
+   "tests": [
+    {
+     "trust": "observed (tests in container)",
+     "total": 7,
+     "passed": 7,
+     "failed": 0,
+     "passedAll": true,
+     "evidenceId": "ev_5d376cfaece1464eab52",
+     "at": "2026-12-22T06:19:10.812Z"
+    }
+   ],
+   "sonar": {
+    "status": "confirmed",
+    "analysisId": "11be4aa8-4480-4721-84cb-0b28d2544598",
+    "newIssues": 0,
+    "evidenceId": "ev_2d50759512104f73a3cd",
+    "at": "2026-12-22T06:20:01.882Z"
+   },
+   "pullRequest": {
+    "id": "pr_ae869179c0fc403187bf",
+    "status": "proposed",
+    "title": "fix: Prefer `Number.parseInt` over `parseInt`. (javascript:S7773)",
+    "branch": "nightops/12b7ad68-no-7d57ac40ab2e",
+    "dryRun": true,
+    "createdAt": "2026-12-22T06:20:02.035Z"
+   },
+   "attempts": [
+    {
+     "id": "att_df63f894085049b7a117",
+     "executor": "tirion",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:18:21.638Z",
+     "endedAt": "2026-12-22T06:19:09.121Z"
+    },
+    {
+     "id": "att_36e67d5a31544ee6a2f0",
+     "executor": "hardened_docker",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:19:09.194Z",
+     "endedAt": "2026-12-22T06:19:10.811Z"
+    }
+   ],
+   "recovery": [],
+   "decisions": [],
+   "ladder": {
+    "aiGenerated": {
+     "value": true,
+     "evidenceIds": [
+      "ev_c3aec0674105452baedf"
+     ]
+    },
+    "containerExecuted": {
+     "value": true,
+     "evidenceIds": [
+      "ev_276e922cd07743f19de4",
+      "ev_c3c5cfa65c0f4cbfa7c2"
+     ]
+    },
+    "testsPassed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_5d376cfaece1464eab52"
+     ]
+    },
+    "sonarConfirmed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_2d50759512104f73a3cd"
+     ]
+    },
+    "humanApproved": {
+     "value": false,
+     "evidenceIds": []
+    }
+   },
+   "risks": [
+    "code is the labelled synthetic sample, not a customer repository",
+    "model statements are claims only; rely on container and SonarQube evidence"
+   ],
+   "requiredActions": [
+    {
+     "kind": "review",
+     "required": true,
+     "options": [
+      "approve",
+      "reject",
+      "request_changes"
+     ],
+     "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review"
+    }
+   ]
+  },
+  {
+   "runId": "run_e092139f46e54b2fb30e",
+   "issueKey": "45af51ac-f9b4-4916-af55-904a5941a546",
+   "rule": "javascript:S1534",
+   "location": "src/money.js:2",
+   "severity": "MAJOR",
+   "message": "Duplicate name 'standard'.",
+   "issueOrigin": "live",
+   "status": "needs_review",
+   "fixStatus": "sonar_verified",
+   "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review",
+   "createdAt": "2026-12-22T06:16:16.719Z",
+   "updatedAt": "2026-12-22T06:22:00.810Z",
+   "investigation": {
+    "summary": "Member names should not be duplicated within a class or object literal: Duplicate name 'standard'. (src/money.js:2)",
+    "method": "deterministic",
+    "evidenceId": "ev_11df936ab0694006b2c9"
+   },
+   "fix": {
+    "changedFiles": [
+     "src/money.js"
+    ],
+    "violations": [],
+    "patch": "--- a/src/money.js\n+++ b/src/money.js\n@@ -2,1 +2,1 @@\n-const RATES = { standard: 8, express: 15, standard: 8 };\n+const RATES = { standard: 8, express: 15 };",
+    "evidenceId": "ev_9ad0fb43af384ecc90c8",
+    "at": "2026-12-22T06:20:54.530Z"
+   },
+   "aiClaims": [
+    {
+     "trust": "claim (unverified model output)",
+     "summary": "developer run success (exit 0); model statement attached, unverified",
+     "text": "",
+     "evidenceId": "ev_be466d55a2914994b9d2",
+     "at": "2026-12-22T06:20:54.498Z"
+    }
+   ],
+   "containers": [
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-e092139f46e5-a1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": null,
+     "evidenceId": "ev_1caba3a005004daea3cf",
+     "at": "2026-12-22T06:20:54.500Z"
+    },
+    {
+     "trust": "observed (hardened container)",
+     "container": "nsd-no-e092139f46e5-t1-001",
+     "exitCode": 0,
+     "hardened": true,
+     "counts": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "evidenceId": "ev_5b2f5da0e29944b69274",
+     "at": "2026-12-22T06:20:59.395Z"
+    }
+   ],
+   "tests": [
+    {
+     "trust": "observed (tests in container)",
+     "total": 7,
+     "passed": 7,
+     "failed": 0,
+     "passedAll": true,
+     "evidenceId": "ev_58b1de0e63a64866a70f",
+     "at": "2026-12-22T06:20:59.399Z"
+    }
+   ],
+   "sonar": {
+    "status": "confirmed",
+    "analysisId": "3a1944f8-a411-4d6d-b906-f3393d6c13e5",
+    "newIssues": 0,
+    "evidenceId": "ev_461cb222bddd40208056",
+    "at": "2026-12-22T06:22:00.754Z"
+   },
+   "pullRequest": {
+    "id": "pr_2ed7a92c2d074ac0a498",
+    "status": "proposed",
+    "title": "fix: Duplicate name 'standard'. (javascript:S1534)",
+    "branch": "nightops/45af51ac-no-e092139f46e5",
+    "dryRun": true,
+    "createdAt": "2026-12-22T06:22:00.804Z"
+   },
+   "attempts": [
+    {
+     "id": "att_5282a487a540462fab75",
+     "executor": "tirion",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:20:11.677Z",
+     "endedAt": "2026-12-22T06:20:54.516Z"
+    },
+    {
+     "id": "att_843fc1a64200485ca1e8",
+     "executor": "hardened_docker",
+     "attemptNo": 1,
+     "status": "succeeded",
+     "previousAttemptId": null,
+     "retryDecisionId": null,
+     "startedAt": "2026-12-22T06:20:54.580Z",
+     "endedAt": "2026-12-22T06:20:59.397Z"
+    }
+   ],
+   "recovery": [],
+   "decisions": [],
+   "ladder": {
+    "aiGenerated": {
+     "value": true,
+     "evidenceIds": [
+      "ev_9ad0fb43af384ecc90c8"
+     ]
+    },
+    "containerExecuted": {
+     "value": true,
+     "evidenceIds": [
+      "ev_1caba3a005004daea3cf",
+      "ev_5b2f5da0e29944b69274"
+     ]
+    },
+    "testsPassed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_58b1de0e63a64866a70f"
+     ]
+    },
+    "sonarConfirmed": {
+     "value": true,
+     "evidenceIds": [
+      "ev_461cb222bddd40208056"
+     ]
+    },
+    "humanApproved": {
+     "value": false,
+     "evidenceIds": []
+    }
+   },
+   "risks": [
+    "code is the labelled synthetic sample, not a customer repository",
+    "model statements are claims only; rely on container and SonarQube evidence"
+   ],
+   "requiredActions": [
+    {
+     "kind": "review",
+     "required": true,
+     "options": [
+      "approve",
+      "reject",
+      "request_changes"
+     ],
+     "reason": "fix passed hardened tests and SonarQube re-analysis; awaiting human review"
+    }
+   ]
+  }
+ ],
+ "markdown": "# NightOps Morning Report \u2014 batch `bat_b995049ea5d548cf9ffb`\n\nExecution window: 2026-12-22T06:16:25.005Z \u2192 2026-12-22T06:22:01.859Z (evidence 2026-12-22T06:16:16.718Z \u2192 2026-12-22T06:22:00.807Z)  \nGenerated: 2026-12-22T06:22:01.950Z  \nBatch status: **completed**  \nData origin: **live**\n\nTrust labels"
+}

@@ -1,0 +1,38 @@
+{
+  "_note": "FIXTURE DATA (synthetic issue keys FX-*). Mirrors the smells planted in fixtures/repos/sample-service so fixture mode exercises the same code path. Not real SonarQube results; live mode reads real issues from the local SonarQube.",
+  "repository": {
+    "id": "repo_fixture_sample",
+    "name": "fixture-sample-service",
+    "provider": "local",
+    "defaultBranch": "main",
+    "sonarProjectKey": "fixture-sample-service",
+    "language": "javascript",
+    "origin": "fixture",
+    "codeProvenance": "fixture-sample",
+    "sourcePath": "fixtures/repos/sample-service",
+    "createdAt": "2026-12-21T00:00:00.000Z"
+  },
+  "issues": [
+    { "key": "FX-0001", "rule": "javascript:S905", "severity": "MAJOR", "type": "BUG", "message": "Expected an assignment or function call and instead saw an expression.",
+      "component": "fixture-sample-service:src/cart.js", "filePath": "src/cart.js", "line": 4, "effortMinutes": 5, "status": "OPEN", "tags": [] },
+    { "key": "FX-0002", "rule": "javascript:S1534", "severity": "MAJOR", "type": "BUG", "message": "Duplicate name 'standard'.",
+      "component": "fixture-sample-service:src/money.js", "filePath": "src/money.js", "line": 2, "effortMinutes": 5, "status": "OPEN", "tags": [] },
+    { "key": "FX-0003", "rule": "javascript:S6679", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Use 'Number.isNaN()' to check for 'NaN' value",
+      "component": "fixture-sample-service:src/money.js", "filePath": "src/money.js", "line": 5, "effortMinutes": 2, "status": "OPEN", "tags": [] },
+    { "key": "FX-0004", "rule": "javascript:S3923", "severity": "MAJOR", "type": "BUG", "message": "Remove this conditional structure or edit its code blocks so that they're not all the same.",
+      "component": "fixture-sample-service:src/money.js", "filePath": "src/money.js", "line": 13, "effortMinutes": 15, "status": "OPEN", "tags": [] },
+    { "key": "FX-0005", "rule": "javascript:S7773", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "component": "fixture-sample-service:src/money.js", "filePath": "src/money.js", "line": 22, "effortMinutes": 2, "status": "OPEN", "tags": [] }
+  ],
+  "verification": {
+    "FX-0001": { "issueResolved": true, "newIssues": 0 },
+    "FX-0003": { "issueResolved": true, "newIssues": 0 },
+    "FX-0004": { "issueResolved": false, "newIssues": 0 }
+  },
+  "patches": {
+    "FX-0001": { "file": "src/cart.js", "search": "  total;\n", "replace": "" },
+    "FX-0003": { "file": "src/money.js", "search": "if (percent !== percent)", "replace": "if (Number.isNaN(percent))" },
+    "FX-0004": { "file": "src/money.js", "search": "    fee = RATES.express;\n  } else {\n    fee = RATES.express;\n  }", "replace": "    fee = RATES.express;\n  } else {\n    fee = RATES.standard;\n  }" },
+    "FX-0005": { "file": "test/money.test.js", "search": "parseQuantity(\"12\"), 12", "replace": "parseQuantity(\"12\"), 12 /* fixture: out-of-scope test edit */" }
+  }
+}

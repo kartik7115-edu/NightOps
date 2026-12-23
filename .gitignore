@@ -1,0 +1,100 @@
+# NightOps — root .gitignore
+# Goal: only source, tests, fixtures, configuration and curated reports are published.
+# Credentials, databases, runtime state, raw evidence and personal setup notes stay local.
+
+# ---------------------------------------------------------------------------
+# Credentials and secrets (never publish, even encrypted)
+# ---------------------------------------------------------------------------
+*.dpapi
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Databases, runtime state, logs
+# ---------------------------------------------------------------------------
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+*.encrypted
+/nightops/data/
+/nightops/evidence/
+# stray output of a test run that used "-" as its evidence directory
+/nightops/-/
+
+# ---------------------------------------------------------------------------
+# Local tooling, editors, OS files
+# ---------------------------------------------------------------------------
+.impeccable/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+screenshots/
+
+# ---------------------------------------------------------------------------
+# Personal setup notes and early experiments (not part of the product)
+# ---------------------------------------------------------------------------
+/SETUP_REPORT.md
+/import-test.mjs
+/m0a-keyless/
+/m0b/
+
+# ---------------------------------------------------------------------------
+# M0 security harness — ALLOWLIST. Everything is ignored except the
+# implementation files NightOps needs and the curated summary reports.
+# Raw evidence, state, workspaces, provider/account audits and vendor doc
+# excerpts are never published.
+# ---------------------------------------------------------------------------
+/m0c/*
+!/m0c/*.mjs
+!/m0c/*.ps1
+!/m0c/package.json
+!/m0c/M0C_REPORT.md
+
+/m0d/*
+!/m0d/M0D2_D5_REPORT.md
+!/m0d/D4_D5_LITE35_REPORT.md
+!/m0d/MODEL_SWITCH_REPORT.md
+!/m0d/d25/
+
+/m0d/d25/*
+!/m0d/d25/*.mjs
+!/m0d/d25/package.json
+!/m0d/d25/launcher/
+!/m0d/d25/template/
+!/m0d/d25/hidden-tests/
+!/m0d/d25/canary/
+!/m0d/d25/secrets/
+!/m0d/d25/ws/
+
+# secrets/: only the key-handling scripts (the DPAPI blob is already ignored above)
+/m0d/d25/secrets/*
+!/m0d/d25/secrets/*.ps1
+
+# ws/: only the workspace marker; run working copies stay local
+/m0d/d25/ws/*
+!/m0d/d25/ws/tirion-settings.toml

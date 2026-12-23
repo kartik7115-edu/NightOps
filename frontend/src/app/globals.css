@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+
+  /* Night console */
+  --color-canvas: #0b0d10;
+  --color-sunken: #0d1013;
+  --color-surface: #111418;
+  --color-raised: #171b21;
+  --color-hover: #151920;
+  --color-line-soft: #1a1e25;
+  --color-line: #232831;
+  --color-line-strong: #2e3440;
+  --color-ink: #e6e8eb;
+  --color-ink-2: #9aa3ae;
+  --color-ink-3: #7d8693;
+  --color-ink-4: #5a6270;
+  --color-accent: #7b8cff;
+  --color-accent-ink: #9aa8ff;
+  --color-accent-soft: #c3cbff;
+
+  /* Status hues (fill / text) */
+  --color-run: #4cc3d9;
+  --color-run-ink: #6ed3e6;
+  --color-ok: #3fb97a;
+  --color-ok-ink: #5fd195;
+  --color-fail: #e5484d;
+  --color-fail-ink: #ff7a7e;
+  --color-block: #f2994a;
+  --color-block-ink: #f5a66b;
+  --color-review: #e8b64a;
+  --color-review-ink: #f0c462;
+
+  /* Morning paper */
+  --color-paper: #f3f3ef;
+  --color-paper-ink: #15171b;
+  --color-paper-ink-2: #3a3e45;
+  --color-paper-ink-3: #4a4e56;
+  --color-paper-line: #dadbd5;
+  --color-paper-link: #3346c7;
+  --color-paper-ok: #17703f;
+  --color-paper-fail: #b42b30;
+  --color-paper-review: #7a560c;
+  --color-paper-block: #97471a;
+}
+
+@layer base {
+  html { background: var(--color-canvas); color-scheme: dark; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: rgb(123 140 255 / 0.35); }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+@utility tnum { font-variant-numeric: tabular-nums; }
+@utility hatch-review {
+  background: repeating-linear-gradient(135deg, rgb(232 182 74 / 0.2) 0 3px, transparent 3px 6px);
+}
+@utility hatch-review-solid {
+  background: repeating-linear-gradient(135deg, #e8b64a 0 2px, #3a2f14 2px 4px);
+}
+@utility pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes pulse-soft { 50% { opacity: 0.3; } }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff; }
+}
