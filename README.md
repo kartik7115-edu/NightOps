@@ -284,7 +284,10 @@ new machine, treat them as reference material.
   operator label is not an identity.
 - **No real pull requests.** The GitHub adapter is dry-run, and PR "creation" returns the request it would have sent.
 - **SonarQube re-scans are manual**, and verification uses a **local SonarQube Community Build** ("Sonar way core"
-  profile). This repository is not yet analysed by SonarQube Cloud.
+  profile). That local instance checks each agent fix. Separately, this repository's own code is analysed by
+  **SonarQube Cloud** through the GitHub Actions workflow [`.github/workflows/sonarqube.yml`](.github/workflows/sonarqube.yml)
+  (secretless OIDC, runs on pushes to `main`). The two analyses cover different code; see
+  [`runs/NIGHT_SHIFT_RUN_LOG.md`](runs/NIGHT_SHIFT_RUN_LOG.md).
 - **One sample repository.** Live mode targets `nightops/fixtures/repos/sample-service`, a synthetic project with planted
   issues, not a customer codebase.
 - **Small, sequential batches.** 2–3 issues per batch, one run at a time, one batch runner at a time.
